@@ -71,3 +71,12 @@ jobs:
           xcrun simctl io "$id" screenshot ios.png
       - uses: actions/upload-artifact@v4
         with: { name: iphone-ekran, path: ios.png }
+      # Imzosiz fayl: telefonga o'rnatishdan oldin Apple hisobi bilan imzolanishi kerak
+      - name: iPhone fayli (IPA)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -derivedDataPath ios/App/build build
+          mkdir -p ipa/Payload
+          cp -R ios/App/build/Build/Products/Release-iphoneos/App.app ipa/Payload/
+          cd ipa && zip -qry nodirabegim-ios-imzosiz.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: nodirabegim-iphone, path: ipa/nodirabegim-ios-imzosiz.ipa }
