@@ -1,0 +1,82 @@
+name: Ilova
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      # Sinov imzosi saqlanib qolsa, yangi APK eskisining ustiga o'rnatiladi
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: sinov-imzosi }
+      - run: npm ci
+      - run: npm test
+      - run: npm run sync
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nodirabegim-android
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Emulyatorga ruxsat
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulyatorda ochib ko'rish
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: |
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -W -n uz.nodirabegimntm.app/.MainActivity
+            sleep 25
+            adb exec-out screencap -p > android.png
+            adb shell pidof uz.nodirabegimntm.app
+      - uses: actions/upload-artifact@v4
+        with: { name: android-ekran, path: android.png }
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run sync
+      - name: Simulyator uchun yig'ish (imzosiz)
+        working-directory: ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -derivedDataPath build build
+      - name: Simulyatorda ochib ko'rish
+        run: |
+          id=$(xcrun simctl list devices available | grep -m1 -E 'iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$id" uz.nodirabegimntm.app
+          sleep 25
+          xcrun simctl io "$id" screenshot ios.png
+      - uses: actions/upload-artifact@v4
+        with: { name: iphone-ekran, path: ios.png }
+      # Imzosiz fayl: telefonga o'rnatishdan oldin Apple hisobi bilan imzolanishi kerak
+      - name: iPhone fayli (IPA)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -derivedDataPath ios/App/build build
+          mkdir -p ipa/Payload
+          cp -R ios/App/build/Build/Products/Release-iphoneos/App.app ipa/Payload/
+          cd ipa && zip -qry nodirabegim-ios-imzosiz.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: nodirabegim-iphone, path: ipa/nodirabegim-ios-imzosiz.ipa }
