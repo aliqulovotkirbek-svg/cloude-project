@@ -45,7 +45,7 @@ const courseCard = (c) => `
     ${c.text ? `<p class="muted">${esc(c.text)}</p>` : ""}
     <ul class="chips">${c.meta.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
     <div class="course__bottom"><strong>${esc(c.price)}</strong>
-      <a class="btn btn--sm" href="#/ariza/${encodeURIComponent(c.id)}" aria-label="${esc(c.name)} kursiga yozilish">Yozilish</a></div>
+      <a class="btn btn--sm" href="#/ariza/${encodeURIComponent(c.id)}" aria-label="${esc(c.name)} kursiga yoziliş">Yoziliş</a></div>
   </article>`;
 
 const newsCard = (n) => `
@@ -69,9 +69,9 @@ const skeleton = `<div class="pad stack" aria-busy="true"><div class="sk sk--big
 
 const failed = `
   <div class="pad empty"><h2>Ma’lumot yuklanmadi</h2>
-  <p class="muted">Internet aloqasini tekshirib, qayta urinib ko‘ring.</p>
-  <button class="btn" data-action="retry">Qayta urinish</button>
-  <a class="btn btn--ghost" href="tel:${PHONE}">Qo‘ng‘iroq qilish</a></div>`;
+  <p class="muted">Internet aloqasini tekshirib, qayta urinib köring.</p>
+  <button class="btn" data-action="retry">Qayta uriniş</button>
+  <a class="btn btn--ghost" href="tel:${PHONE}">Qönğiroq qiliş</a></div>`;
 
 /* ---------- Ekranlar ---------- */
 
@@ -79,7 +79,7 @@ const screens = {
   "": () => `
     ${home.slides.length ? `<section class="slider" aria-label="E’lonlar"><div class="slider__track">${home.slides.map(slide).join("")}</div>
       <div class="dots" aria-hidden="true">${home.slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>` : ""}
-    <div class="pad"><a class="btn btn--block" href="#/ariza">Kursga yozilish</a></div>
+    <div class="pad"><a class="btn btn--block" href="#/ariza">Kursga yoziliş</a></div>
     <section class="pad">${head("Kurslarimiz", "#/kurslar")}<div class="stack">${home.courses.slice(0, 3).map(courseCard).join("")}</div></section>
     <section class="pad tint">${head("Biz haqimizda")}${home.about.map((p) => `<p>${esc(p)}</p>`).join("")}</section>
     <section class="pad">${head("Yangiliklar", "#/yangiliklar")}<div class="stack">${home.news.slice(0, 3).map(newsCard).join("")}</div></section>`,
@@ -88,7 +88,7 @@ const screens = {
     const branches = [...new Set(home.courses.map((c) => c.branch).filter(Boolean))];
     if (!branches.includes(branch)) branch = "";
     const list = home.courses.filter((c) => !branch || c.branch === branch);
-    return `<section class="pad"><p class="muted">O‘zingizga mos yo‘nalishni tanlang</p>
+    return `<section class="pad"><p class="muted">Özingizga mos yönalişni tanlang</p>
       ${branches.length > 1 ? `<div class="filter" role="group" aria-label="Filial">${["", ...branches]
         .map((b) => `<button data-branch="${esc(b)}" aria-pressed="${b === branch}">${esc(b || "Hammasi")}</button>`).join("")}</div>` : ""}
       <div class="stack">${list.map(courseCard).join("")}</div></section>`;
@@ -100,15 +100,15 @@ const screens = {
   aloqa: () => `<section class="pad stack">
     <ul class="card list">${home.contacts.map((c) => `<li><span class="muted">${esc(c.label)}</span>${
       c.url ? `<a href="${esc(c.url)}">${esc(c.value)}</a>` : `<b>${esc(c.value)}</b>`}</li>`).join("")}</ul>
-    <a class="btn btn--block" href="#/ariza">Kursga yozilish</a>
-    <a class="btn btn--ghost btn--block" href="${SITE}/app/">Xodimlar uchun kirish</a></section>`,
+    <a class="btn btn--block" href="#/ariza">Kursga yoziliş</a>
+    <a class="btn btn--ghost btn--block" href="${SITE}/app/">Xodimlar uchun kiriş</a></section>`,
 
   ariza: (courseId) => {
     const opts = (list, chosen) => list.map((o) =>
       `<option value="${esc(o.value)}"${o.value === chosen ? " selected" : ""}>${esc(o.label)}</option>`).join("");
     const courseBranch = home.courses.find((c) => c.id === courseId)?.branch;
     const chosenBranch = courseBranch && home.form.branches.find((b) => b.label === courseBranch)?.value;
-    return `<section class="pad"><p class="muted">Ma’lumotlaringizni qoldiring, administratorimiz siz bilan bog‘lanadi.</p>
+    return `<section class="pad"><p class="muted">Ma’lumotlaringizni qoldiring, administratorimiz siz bilan boğlanadi.</p>
     <form class="form" novalidate>
       <label>Ismingiz<input name="full_name" maxlength="150" autocomplete="name" required></label>
       <label>Telefon raqamingiz<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required></label>
@@ -116,13 +116,13 @@ const screens = {
       ${home.form.branches.length ? `<label>Filial<select name="branch">${opts(home.form.branches, chosenBranch)}</select></label>` : ""}
       <label>Izoh (ixtiyoriy)<textarea name="message" rows="3" maxlength="500"></textarea></label>
       <p class="form__error" role="alert" hidden></p>
-      <button class="btn btn--block" type="submit">Ariza yuborish</button>
+      <button class="btn btn--block" type="submit">Ariza yuboriş</button>
     </form></section>`;
   },
 };
 
 const newsScreen = () => `<section class="pad"><div class="stack">${news.items.map(newsCard).join("")}</div>
-  ${news.more ? '<button class="btn btn--ghost btn--block" data-action="more">Yana ko‘rsatish</button>' : ""}</section>`;
+  ${news.more ? '<button class="btn btn--ghost btn--block" data-action="more">Yana körsatiş</button>' : ""}</section>`;
 
 const articleScreen = (a) => `<article class="pad article"><time class="muted">${esc(a.date)}</time><h1>${esc(a.title)}</h1>
   ${img(a.image, "article__img")}${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</article>`;
@@ -133,7 +133,7 @@ const route = () => {
   const [, name = "", ...rest] = location.hash.replace(/^#/, "").split("/");
   return { name, rest };
 };
-const TITLES = { ariza: "Kursga yozilish", maqola: "Yangilik" };
+const TITLES = { ariza: "Kursga yoziliş", maqola: "Yangilik" };
 
 function paintChrome(name) {
   const tab = TABS.find(([id]) => id === name);
@@ -232,7 +232,7 @@ function startSlider() {
 function openPhoto(photo) {
   const box = document.createElement("dialog");
   box.className = "photo";
-  box.innerHTML = `<button class="iconbtn" aria-label="Yopish">${icon("close")}</button>${img(photo.image, "", photo.caption)}<p>${esc(photo.caption)}</p>`;
+  box.innerHTML = `<button class="iconbtn" aria-label="Yopiş">${icon("close")}</button>${img(photo.image, "", photo.caption)}<p>${esc(photo.caption)}</p>`;
   box.addEventListener("click", () => box.close());
   box.addEventListener("close", () => box.remove());
   document.body.append(box);
@@ -251,7 +251,7 @@ async function onSubmit(form) {
   fields.full_name = fields.full_name.trim();
   if (!fields.full_name) return fail("Ismingizni yozing.", "full_name");
   fields.phone = normalizePhone(fields.phone);
-  if (!fields.phone) return fail("Telefon raqamini to‘liq yozing, masalan +998 90 123 45 67.", "phone");
+  if (!fields.phone) return fail("Telefon raqamini töliq yozing, masalan +998 90 123 45 67.", "phone");
   error.hidden = true;
   button.disabled = true;
   button.textContent = "Yuborilmoqda…";
@@ -262,12 +262,12 @@ async function onSubmit(form) {
       return;
     }
     fail(result.status === "error" ? result.message
-      : "Ariza yetib borganini aniqlab bo‘lmadi. Iltimos, qayta yuborishdan oldin markazga qo‘ng‘iroq qiling.");
+      : "Ariza yetib borganini aniqlab bölmadi. Iltimos, qayta yuborişdan oldin markazga qönğiroq qiling.");
   } catch {
-    fail("Ariza yuborilmadi. Internetni tekshirib, qayta urinib ko‘ring yoki markazga qo‘ng‘iroq qiling.");
+    fail("Ariza yuborilmadi. Internetni tekshirib, qayta urinib köring yoki markazga qönğiroq qiling.");
   }
   button.disabled = false;
-  button.textContent = "Ariza yuborish";
+  button.textContent = "Ariza yuboriş";
 }
 
 /* ---------- Hodisalar ---------- */
