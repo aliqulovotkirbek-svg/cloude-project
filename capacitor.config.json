@@ -1,0 +1,9 @@
+{
+  "appId": "uz.nodirabegimntm.app",
+  "appName": "Nodirabegim",
+  "webDir": "dist",
+  "backgroundColor": "#ffffff",
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 600, "backgroundColor": "#ffffff" }
+  }
+}
