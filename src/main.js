@@ -331,6 +331,10 @@ document.addEventListener("submit", (e) => {
   e.preventDefault();
   onSubmit(e.target);
 });
+// Saytning keng bannerlarida asosiy rasm o'rtada turadi: chetlarini kesib, o'rtasini kattalashtiramiz.
+document.addEventListener("load", ({ target: t }) => {
+  if (t.className === "slide__img" && t.naturalWidth > 2.5 * t.naturalHeight) t.classList.add("slide__img--wide");
+}, true);
 window.addEventListener("hashchange", () => show());
 
 if (Capacitor.isNativePlatform()) {
