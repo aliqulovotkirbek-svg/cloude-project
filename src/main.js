@@ -5,6 +5,9 @@ import { cached, loadArticle, loadHome, loadNews, submitApplication } from "./ap
 import { normalizePhone } from "./phone.js";
 import { SITE } from "./parse.js";
 
+// Android'da menyu yuqorida turadi: pastda u tizim tugmalariga yaqin bo'lib, noqulay.
+document.documentElement.classList.toggle("menu-top", Capacitor.getPlatform() === "android");
+
 const PHONE = "+998996603300"; // ma'lumot hali yuklanmagan paytdagi zaxira raqam
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -145,6 +148,8 @@ function paintChrome(name) {
   const active = tab ? name : name === "maqola" ? "yangiliklar" : "";
   $("#tabs").innerHTML = TABS.map(([id, label, ic]) =>
     `<a href="#/${id}"${id === active ? ' aria-current="page"' : ""}>${icon(ic)}<span>${label}</span></a>`).join("");
+  document.documentElement.classList.toggle("subpage", !tab);
+  $("[aria-current]", $("#tabs"))?.scrollIntoView({ block: "nearest", inline: "center" });
   if (home?.brand) document.documentElement.style.setProperty("--brand", home.brand);
 }
 

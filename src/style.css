@@ -35,6 +35,17 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .tabs [aria-current] { color: var(--ink); font-weight: 600; }
 .tabs [aria-current] svg { background: var(--brand); }
 
+/* Android: menyu sarlavha ostida, ichki sahifalarda esa faqat "Orqaga" tugmasi */
+.menu-top main { padding: calc(108px + var(--top)) 0 calc(24px + var(--bottom)); }
+.menu-top .bar { border-bottom-color: transparent; }
+.menu-top .tabs { inset: calc(56px + var(--top)) 0 auto; gap: 2px; height: 52px; padding: 0 6px; border-top: 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.menu-top .tabs a { flex: 1 0 auto; align-content: center; padding: 0 6px; font-size: 14px; box-shadow: none; }
+.menu-top .tabs svg { display: none; }
+.menu-top .tabs [aria-current] { box-shadow: inset 0 -4px var(--brand); }
+.menu-top.subpage .tabs { display: none; }
+.menu-top.subpage main { padding-top: calc(56px + var(--top)); }
+.menu-top.subpage .bar { border-bottom-color: var(--line); }
+
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 99px; background: var(--brand); color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .btn:active { opacity: .75; }
 .btn:disabled { opacity: .55; }

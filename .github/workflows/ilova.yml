@@ -17,6 +17,9 @@ jobs:
         with: { node-version: 24, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21, cache: gradle }
+      # Sinov imzosi saqlanib qolsa, yangi APK eskisining ustiga o'rnatiladi
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: sinov-imzosi }
       - run: npm ci
       - run: npm test
       - run: npm run sync
@@ -37,6 +40,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          profile: pixel_6
           script: |
             adb install android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -W -n uz.nodirabegimntm.app/.MainActivity
